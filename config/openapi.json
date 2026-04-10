@@ -1,0 +1,75 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Face-API Node Server",
+    "description": "Sistema de reconocimiento facial biométrico con SQLite y face-api.js",
+    "version": "1.0.1"
+  },
+  "paths": {
+    "/api/face/register": {
+      "post": {
+        "summary": "Registro masivo de rostros",
+        "description": "Recibe un ID de usuario y un array de imágenes en Base64 para extraer vectores y guardarlos.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": { "type": "string", "example": "user_123" },
+                  "images": { 
+                    "type": "array", 
+                    "items": { "type": "string", "description": "Imagen en Base64" } 
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Registro exitoso" }
+        }
+      }
+    },
+    "/api/face/identify": {
+      "post": {
+        "summary": "Identificación de persona",
+        "description": "Compara una imagen Base64 contra la base de datos de descriptores.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": { "type": "string", "example": "data:image/jpeg;base64,..." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Resultado de la comparación" }
+        }
+      }
+    },
+    "/api/face/logs/{type}": {
+      "get": {
+        "summary": "Consulta de logs globales",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "enum": [1, 2] },
+            "description": "1: Inserciones, 2: Comparaciones"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de logs" }
+        }
+      }
+    }
+  }
+}
